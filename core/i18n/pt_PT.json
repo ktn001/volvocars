@@ -3,9 +3,6 @@
         "401 - Accès non autorisé": "401 - Acesso não autorizado",
         "Aucune méthode correspondante à": "Nenhum método correspondente a",
         "Création du compte %s": "Criar conta %s",
-        "Erreur HTTP %s lors de la demande de renvoi du OTP": "Erro HTTP %s ao solicitar o reenvio de OTP",
-        "Erreur dans le flux de traitement de validation du login\/password (state: %s)": "Erro no fluxo de processamento da validação de início de sessão\/palavra-passe (estado: %s)",
-        "Errreur indéterminée lors de la validation du login\/password": "Erro indefinido ao validar o login\/palavra-passe",
         "L'id du compte n'est pas défini": "ID da conta não definido",
         "L'id du véhicule n'est pas défini": "Identificação do veículo não definida",
         "La suppression de compte %s n'a pas fonctionné correctement": "A eliminação da conta %s não funcionou corretamente",
@@ -21,6 +18,7 @@
     "plugins\/volvocars\/core\/class\/volvoAccount.class.php": {
         "Account": "Conta",
         "Appels API depuis: %s": "Chamadas de API de: %s",
+        "Cliquez sur le bouton 'Lier le compte à volcovocar' et suivez la procédure.": "Clique no botão «Ligar a conta ao volcovocar» e siga os passos indicados.",
         "Création du véhicule '%s'": "Criação do veículo \"%s",
         "Début de l'actualisation du véhicule '%s'": "Início da atualização do veículo \"%s",
         "Début de la synchonisation de l'account %s": "Início da sincronização de contas %s",
@@ -33,8 +31,10 @@
         "Erreur de prise de lock": "Erro no conetor de bloqueio",
         "Fin de l'actualisation du véhicule '%s'": "Fim da atualização do veículo '%s",
         "Fin de la synchonisation de l'account %s": "Fim da sincronização da conta %s",
+        "Jeedom n'est pas lier à volvocars": "O Jeedom não está associado à Volvocars",
         "L'adresse externe doit être configurée dans Jeedom.": "O endereço externo deve ser configurado no Jeedom.",
         "Le compte %s est utilisé pour le véhicule %s": "A conta %s é utilizada para o veículo %s",
+        "Le compte n'est pas lié à volvocars": "A conta não está associada à Volvocars",
         "Le nom du compte ne peut pas être vide!": "O nome da conta não pode estar vazio!",
         "Le payload %s n'a pas de 'data'": "A carga útil %s não tem dados",
         "Pas de véhicule trouvé": "Nenhum veículo encontrado",
@@ -45,15 +45,19 @@
         "Un compte nommé %s existe déjà": "Já existe uma conta com o nome %s",
         "VolvoApi inconnu pour la commande '%s' (%s)": "VolvoApi desconhecido para o comando '%s' (%s)",
         "Véhicule": "Veículos",
+        "Vérifiez si l'appplication a bien été créée et publiée sur developer.volvocars.com": "Verifique se a aplicação foi criada e publicada em developer.volvocars.com",
+        "Vérifiez si les configurations des 'API' ont bien été saisies dans la configuration du plugin": "Verifique se as configurações das «API» foram corretamente introduzidas na configuração do plugin",
         "href inconnu pour la commande '%s' (%s)": "href desconhecido para o comando \"%s\" (%s)",
         "invokeStatus '%s' inconnu": "invokeStatus '%s' desconhecido",
         "statistiques": "estatísticas"
     },
     "plugins\/volvocars\/core\/class\/volvoToken.class.php": {
-        "Account %s introuvable! Suppression du token %s": "Conta %s não encontrada! Eliminação do token %s",
+        "%s: valide jusqu'à %s": "%s: válido até %s",
+        "Cliquez sur le bouton 'Lier le compte à volcovocar' et suivez la procédure.": "Clique no botão «Ligar a conta ao volcovocar» e siga os passos indicados.",
         "Erreur API Volvo (HTTP %s) %s": "Erro da API da Volvo (HTTP %s) %s",
         "Erreur cURL : ": "Erro do cURL: ",
         "Le token de renouvellement %s a expiré. Veuillez renouveler l'autorisation volvocars": "O token de renovação %s expirou. Por favor, renove a autorização volvocars",
+        "Le token de renouvellement a expiré": "O token de renovação expirou",
         "Renouvellement du token %s": "Renovação do token %s"
     },
     "plugins\/volvocars\/core\/class\/volvocars.class.php": {
@@ -409,6 +413,7 @@
         "Vitre": "Vidro"
     },
     "plugins\/volvocars\/desktop\/js\/editAccount.js": {
+        "Aucun statut retourné": "Não foi devolvido qualquer estado",
         "Il y a des modification non sauvegardées, veuillez d'abord sauvegarder.": "Existem alterações não guardadas. Por favor, guarde-as primeiro.",
         "Se souvenir de moi": "Lembrar-me",
         "Sélectionnez la case": "Marque a caixa",
@@ -455,8 +460,8 @@
         "401 - Accès non autorisé": "401 - Acesso não autorizado",
         "Actualiser": "Atualizar",
         "Actualiser le statut": "Atualizar o estado",
-        "Autoriser l'accès aux données": "Autorizar o acesso aos dados",
         "Compte VolvoId": "Conta VolvoId",
+        "Lier le compte à volvocars": "Ligar a conta à volvocars",
         "Nom": "Nome",
         "Statut": "Estado"
     },
