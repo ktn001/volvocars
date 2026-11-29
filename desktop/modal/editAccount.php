@@ -30,9 +30,13 @@ if (!isConnect('admin')) {
             </div>
             <div class="form-group">
                 <label class="col-sm-3 control-label">{{Statut}}</label>
-                <div class="col-sm-2">
-                    <span class="label" id='authStatus'></span>
-                    <a class="btn btn-default btn-xs" id="bt_refreshAuthenticationInfo" title="{{Actualiser le statut}}">
+                <div class="col-sm-9">
+                    <span class="label" id='AccountStatus'></span>
+                    <span class="label" id='AccountAdvice'></span>
+                    <sup style="position:relative; left:-7px;">
+                        <i id="AccountTip" class="fas fa-question-circle tooltips"  title=""></i>
+                    </sup>
+                    <a class="btn btn-default btn-xs" id="bt_refreshStatus" title="{{Actualiser le statut}}">
                         <i class="fas fa-sync-alt"></i> {{Actualiser}}
                     </a>
                 </div>
@@ -40,7 +44,7 @@ if (!isConnect('admin')) {
             <div class="form-group">
                 <label class="col-sm-3 control-label"></label>
                 <div class="col-sm-9">
-                    <a class="btn btn-primary btn-xs" id="bt_resetOAuthLink"><i class="fas fa-link"></i> {{Autoriser l'accès aux données}}</a>
+                    <a class="btn btn-primary btn-xs" id="bt_resetOAuthLink"><i class="fas fa-link"></i> {{Lier le compte à volvocars}}</a>
                 </div>
             </div>
         </fieldset>

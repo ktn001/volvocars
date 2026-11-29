@@ -147,10 +147,6 @@ if (typeof volvocarsFrontEnd === "undefined") {
         width: '80%',
         contentUrl: "index.php?v=d&plugin=volvocars&modal=editAccount",
         callback: function () {editAccount.init(accountId)},
-        beforeClose: function() {
-          let value = editAccount.beforeClose()
-          return value
-        },
         onClose: function() {editAccount.onClose()},
         buttons: {
           cancel: {
@@ -310,17 +306,15 @@ if (typeof volvocarsFrontEnd === "undefined") {
         height: "90vh",
         width: "75vW",
         top: "5vh",
-        contentUrl:
-          "index.php?v=d&plugin=volvocars&modal=rawData&eqLogicId=" + carId,
+        contentUrl: "index.php?v=d&plugin=volvocars&modal=rawData&eqLogicId=" + carId,
+        onClose: function() {rawData.onClose()},
         buttons: {
           cancel: {
             className: "hidden",
           },
           confirm: {
             callback: {
-              click: function () {
-                document.getElementById("mod_rawDatas")._jeeDialog.close()
-              },
+              click: function() {rawData.close()},
             },
           },
         },

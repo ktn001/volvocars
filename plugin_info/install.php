@@ -24,7 +24,6 @@ function volvocars_goto_11() {
         shell_exec( 'sudo rm -rf ' . $venvDir);
     }
     $configsToRemove = [
-        'vcc-api-key',
         'socketport',
         'lastDependancyInstallTime',
         'lastDeamonLaunchTime',

@@ -91,6 +91,17 @@ class volvoToken {
         $this->setRefreshExpiresAt(time() + $refreshLifeTime);
     }
 
+    public function getStatus() {
+        if ($this->refreshExpiresAt < time()) {
+            return [
+                'state' => false,
+                'advice' => __("Le token de renouvellement a expiré",__FILE__),
+                'tip' => __("Cliquez sur le bouton 'Lier le compte à volcovocar' et suivez la procédure.",__FILE__),
+            ];
+        }
+        return ['state'=>'OK'];
+    }
+
     public function accessToken() {
         if ($this->refresh_needed()) {
             $this->refresh();
@@ -118,12 +129,7 @@ class volvoToken {
     }
 
     public function refresh() {
-        log::add('volvocars','info',sprintf(__("Renouvellement du token %s",__FILE__),$this->getId()));
-        $account = volvoAccount::byId($this->getId());
-        if (!is_object($account)) {
-            self::remove($this->getId());
-            throw new Exception(sprintf(__("Account %s introuvable! Suppression du token %s",__FILE__,$this-getId(), $this->getId())));
-        }
+        log::add('volvocars','info','┌ ' . sprintf(__("Renouvellement du token %s",__FILE__),$this->getId()));
         $basicAuth = base64_encode(config::byKey('clientId','volvocars') . ':' . config::byKey('clientSecret','volvocars'));
         $headers = [
             'content-type: application/x-www-form-urlencoded',
@@ -158,7 +164,6 @@ class volvoToken {
                 throw new Exception (sprintf(__("Erreur API Volvo (HTTP %s) %s",__FILE__), $httpCode, $txt));
             }
             $tokens = json_decode($response,true);
-            log::add('volvocars','debug',print_r($tokens,true));
 
             if (!isset($tokens['access_token'])) {
                 throw new Exception (__("access_token introuvable dans la réponse"));
@@ -168,9 +173,11 @@ class volvoToken {
             $expiresIn        = $tokens['expires_in'] ?? 0;
             $refreshExpiresIn = $tokens['refresh_expires_in'] ?? 0;
 
-            $token = volvoToken::byId($account->getId());
-            $token->set($accessToken, $refreshToken, $expiresIn, $refreshExpiresIn);
-            $token->save();
+            log::add('volvocars','info','├ ' . sprintf(__("%s: valide jusqu'à %s",__FILE__),'accesstoken', date("d-m-Y H:i", $this->getExpiresAt())));
+            log::add('volvocars','info','└ ' . sprintf(__("%s: valide jusqu'à %s",__FILE__),'refreshtoken', date("d-m-Y H:i", $this->getRefreshExpiresAt())));
+
+            $this->set($accessToken, $refreshToken, $expiresIn, $refreshExpiresIn);
+            $this->save();
         }
         catch (Exception $e) {
            log::add('volvocars','error','[refreshToken] ' . $e->getMessage());

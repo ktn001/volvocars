@@ -193,6 +193,39 @@ class volvoAccount {
         return $authUrl;
     }
 
+    public function getStatus() {
+        $vccApiKey = config::byKey('vcc-api-key','volvocars');
+        $clientId = config::byKey('clientId','volvocars');
+        $clientSecret = config::byKey('clientSecret','volvocars');
+        if (!$vccApiKey or !$clientId or !$clientSecret) {
+            $txt1 = __(
+                "Vérifiez si l'appplication a bien été créée et publiée sur developer.volvocars.com",
+                __FILE__
+            );
+            $txt2 = __(
+                "Vérifiez si les configurations des 'API' ont bien été saisies dans la configuration du plugin",
+                __FILE__
+            );
+            return [
+                "state" => false,
+                "advice" => __("Jeedom n'est pas lier à volvocars",__FILE__),
+                "tip" => "1. " . wordwrap($txt1, 60, '<br>&nbsp;&nbsp;&nbsp; ')
+                       . "<br>"
+                       . "2. " . wordwrap($txt2, 60, '<br>&nbsp;&nbsp;&nbsp; ')
+            ];
+        }
+        $token = $this->getToken();
+        if (!$token) {
+            return [
+                "state"  => false,
+                "advice" => __("Le compte n'est pas lié à volvocars",__FILE__),
+                "tip" => __("Cliquez sur le bouton 'Lier le compte à volcovocar' et suivez la procédure.",__FILE__),
+            ];
+        }
+        return $token->getStatus();
+            
+    }
+
     /*
      * Retourne l'objet qui contient les tokens
      */
@@ -223,11 +256,12 @@ class volvoAccount {
         }
         curl_setopt($session, CURLOPT_HTTPHEADER, [
             "authorization: Bearer " . $this->accessToken(),
-            "vcc-api-key: " . config::byKey("vcc-api-key"),
+            "vcc-api-key: " . config::byKey("vcc-api-key",'volvocars'),
             "accept: " . $accept,
             "content-type: application/json"
         ]);
         curl_setopt($session, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($session, CURLINFO_HEADER_OUT, true);
         return $session;
     }
 
@@ -312,6 +346,7 @@ class volvoAccount {
                 if (is_array($response)) {
                     $txt = ($response['error_description'] ?? '') ?: print_r($response,true);
                 }
+                log::add("volvocars","error",print_r(curl_getinfo($session, CURLINFO_HEADER_OUT),true));
                 throw new Exception (sprintf(__("Erreur API Volvo (HTTP %s) %s",__FILE__), $httpCode, $txt));
             }
 

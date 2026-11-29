@@ -66,46 +66,6 @@ try {
         }
     }
 
-    if ($action == 'sendOTP') {
-        $account_id = init('account_id');
-        $otp = init('otp');
-        $socket = socket_create(AF_INET,SOCK_STREAM,SOL_TCP);
-        if ($socket === false) {
-            ajax::error("Erreur de socket: " . socket_strerror(socket_last_error()));
-        }
-        $port = volvocars::getPort();
-        $connection = socket_connect($socket,'127.0.0.1',$port);
-        if ($connection === false) {
-            ajax::error("Erreur de socket: " . socket_strerror(socket_last_error($socket)));
-        }
-        $message_to_daemon = array(
-            'apikey' => jeedom::getapiKey('volvocars'),
-            'action' => 'sendOTP',
-            'account_id' => $account_id,
-            'otp' => $otp,
-        );
-        $message_to_daemon = json_encode($message_to_daemon) . "\n";
-        socket_write($socket,$message_to_daemon,strlen($message_to_daemon));
-        $message_from_daemon = chop(socket_read($socket, 8192));
-        log::add("volvocars","debug","tokens: " . print_r($message_from_daemon,true));
-        $message_from_daemon=is_json($message_from_daemon,$message_from_daemon);
-        if (isset($message_from_daemon['type']) && $message_from_daemon['type'] == 'message') {
-            $level = isset($message_from_daemon['level']) ? $message_from_daemon['level'] : "error";
-            $code = isset($message_from_daemon['code']) ? $message_from_daemon['code'] : "unknow";
-            $msg = isset($message_from_daemon['message']) ? $message_from_daemon['message'] : "undefined message";
-            log::add("volvocars",$level,$message_from_daemon['message']);
-            $data = array (
-                'level' => $level,
-                'msg' => $msg,
-            );
-            ajax::error($data,$code);
-        }
-        if (isset($message_from_daemon['type']) and $message_from_daemon['type'] === 'token') {
-            volvoAccount::saveToken($message_from_daemon['token_data'], $account_id);
-        }
-        ajax::success();
-    }
-
     if ($action == 'getAccount') {
         $id = init('id');
         if ($id == '') {
@@ -122,38 +82,16 @@ try {
         ajax::success(json_encode(utils::o2a($account)));
     }
 
-    if ($action == 'resendOTP') {
-        $socket = socket_create(AF_INET,SOCK_STREAM,SOL_TCP);
-        if ($socket === false) {
-            ajax::error("Erreur de socket: " . socket_strerror(socket_last_error()));
+    if ($action == 'getAccountStatus') {
+        $accountId = init('accountId');
+        if ($accountId == '') {
+            ajax::error(__("L'id du compte n'est pas défini",__FILE__));
         }
-        $port = volvocars::getPort();
-        $connection = socket_connect($socket,'127.0.0.1',$port);
-        if ($connection === false) {
-            ajax::error("Erreur de socket: " . socket_strerror(socket_last_error($socket)));
+        $account = volvoAccount::byId($accountId);
+        if (!is_object($account)) {
+            ajax::error(sprintf(__("Le compte %s est introuvable",__FILE__),$id));
         }
-        $message = array (
-            'apikey' => jeedom::getapiKey('volvocars'),
-            'action' => 'resendOTP',
-            'url' => init('url'),
-        );
-        $message = json_encode($message) . "\n";
-        socket_write($socket,$message,strlen($message));
-        $response = chop(socket_read($socket, 8192));
-        $response=is_json($response,$response);
-        log::add("volvocars","debug",print_r($response,true));
-        if (isset($response['error'])) {
-            if (isset($response['HttpCode'])) {
-                log::add("volvocars","error","HttpCode: " . $response['HttpCode'] . " Content: " . $response['content']);
-                ajax::error(sprintf(__("Erreur HTTP %s lors de la demande de renvoi du OTP",__FILE__),$response['HttpCode']));
-            }
-            if (isset($response['state'])) {
-                log::add("volvocars","error","State: " . $response['state'] . " Content: " . $response['content']);
-                ajax::error(sprintf(__("Erreur dans le flux de traitement de validation du login/password (state: %s)",__FILE__),$response['state']));
-            }
-            ajax::error(__("Errreur indéterminée lors de la validation du login/password",__FILE__));
-        }
-        ajax::success($response);
+        ajax::success(json_encode($account->getStatus()));
     }
 
     if ($action == 'getPosition') {

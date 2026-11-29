@@ -47,7 +47,7 @@ log::add("volvocars","debug","└ " . __("Fin de la récupération des données 
 <?php
 foreach ($data as $endpoint => $values) {
     ?>
-    <div class="endpointEntry">
+    <div class="endpointEntry cursor">
         <div class="endpointHeader">
             <span class="show_values"> <i class="fas fa-caret-right"></i> </span>
             <span class="hidde_values"> <i class="fas fa-caret-down"></i> </span>

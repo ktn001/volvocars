@@ -16,43 +16,50 @@
 
 "use strict";
 
-if (typeof volvocarsRawData === "undefined") {
-  var volvocarsRawData = {
+if (typeof rawData === "undefined") {
+  var rawData = {
+    modal: null,
 
     init: function () {
-      document
-        .getElementById(volvocarsFrontEnd.mdId_rawDatas)
-        .addEventListener("click", function (event) {
+        rawData.modal = document.getElementById(volvocarsFrontEnd.mdId_rawDatas)
+
+        rawData.modal.addEventListener("click", function (event) {
           let _target = null;
   
           if (_target = event.target.closest(".endpointEntry")) {
-            volvocarsRawData.toggle(_target)
+            rawData.toggle(_target)
             return;
           }
   
           if (_target = event.target.closest(".rawDataAction[data-action=plie]")) {
-            document.querySelectorAll(".endpointEntry").forEach(function (entry) {
-              volvocarsRawData.hidde(entry)
-            });
+            rawData.hiddeAll()
           }
+
           if (_target = event.target.closest(".rawDataAction[data-action=deplie]")) {
-            document.querySelectorAll(".endpointEntry").forEach(function (entry) {
-              volvocarsRawData.show(entry)
-            })
+            rawData.showAll()
           }
         });
   
-      document
-        .getElementById(volvocarsFrontEnd.mdId_rawDatas)
-        .querySelector('.rawDataAction[data-action=plie')
-        .click()
+        rawData.hiddeAll()
+    },
+
+    showAll: function() {
+      rawData.modal.querySelectorAll('.endpointEntry').forEach(function(entry) {
+        rawData.show(entry)
+      })
+    },
+
+    hiddeAll: function() {
+      rawData.modal.querySelectorAll('.endpointEntry').forEach(function(entry) {
+        rawData.hidde(entry)
+      })
     },
 
     toggle: function (entry) {
       if (entry.querySelector('.show_values').isHidden()) {
-        volvocarsRawData.hidde(entry)
+        rawData.hidde(entry)
       } else {
-        volvocarsRawData.show(entry)
+        rawData.show(entry)
       }
     },
 
@@ -67,6 +74,15 @@ if (typeof volvocarsRawData === "undefined") {
       entry.querySelector('.hidde_values').unseen()
       entry.querySelector('.endpointValue').unseen()
     },
+
+    close: function() {
+      jeeDialog.get(rawData.modal).close()
+    },
+
+    onClose: function() {
+      jeeDialog.get(rawData.modal).destroy()
+    }
+
   }
 }
-volvocarsRawData.init();
+rawData.init();
