@@ -3,9 +3,6 @@
         "401 - Accès non autorisé": "401 - Unauthorized access",
         "Aucune méthode correspondante à": "No corresponding method for",
         "Création du compte %s": "Create %s account",
-        "Erreur HTTP %s lors de la demande de renvoi du OTP": "HTTP error %s when requesting OTP resend",
-        "Erreur dans le flux de traitement de validation du login\/password (state: %s)": "Error in login\/password validation processing flow (state: %s)",
-        "Errreur indéterminée lors de la validation du login\/password": "Unspecified error when validating login\/password",
         "L'id du compte n'est pas défini": "Account id not defined",
         "L'id du véhicule n'est pas défini": "Vehicle id not defined",
         "La suppression de compte %s n'a pas fonctionné correctement": "Account deletion %s did not work correctly",
@@ -21,6 +18,7 @@
     "plugins\/volvocars\/core\/class\/volvoAccount.class.php": {
         "Account": "Account",
         "Appels API depuis: %s": "API calls from: %s",
+        "Cliquez sur le bouton 'Lier le compte à volcovocar' et suivez la procédure.": "Click the \"Link account to Volcovocar\" button and follow the instructions.",
         "Création du véhicule '%s'": "Vehicle creation '%s",
         "Début de l'actualisation du véhicule '%s'": "Start of vehicle update '%s",
         "Début de la synchonisation de l'account %s": "Start of account %s synchronization",
@@ -33,8 +31,10 @@
         "Erreur de prise de lock": "Lock connector error",
         "Fin de l'actualisation du véhicule '%s'": "End of vehicle update '%s",
         "Fin de la synchonisation de l'account %s": "End of account %s synchronization",
+        "Jeedom n'est pas lier à volvocars": "Jeedom is not linked to Volvo Cars",
         "L'adresse externe doit être configurée dans Jeedom.": "The external address must be configured in Jeedom.",
         "Le compte %s est utilisé pour le véhicule %s": "Account %s is used for vehicle %s",
+        "Le compte n'est pas lié à volvocars": "This account is not linked to volvocars",
         "Le nom du compte ne peut pas être vide!": "Account name cannot be empty!",
         "Le payload %s n'a pas de 'data'": "Payload %s has no data",
         "Pas de véhicule trouvé": "No vehicle found",
@@ -45,15 +45,19 @@
         "Un compte nommé %s existe déjà": "An account named %s already exists",
         "VolvoApi inconnu pour la commande '%s' (%s)": "VolvoApi unknown for command '%s' (%s)",
         "Véhicule": "Vehicle",
+        "Vérifiez si l'appplication a bien été créée et publiée sur developer.volvocars.com": "Check to see if the app has been successfully created and published on developer.volvocars.com",
+        "Vérifiez si les configurations des 'API' ont bien été saisies dans la configuration du plugin": "Check to see if the 'API' settings have been entered correctly in the plugin's configuration",
         "href inconnu pour la commande '%s' (%s)": "unknown href for command '%s' (%s)",
         "invokeStatus '%s' inconnu": "invokeStatus '%s' unknown",
         "statistiques": "statistics"
     },
     "plugins\/volvocars\/core\/class\/volvoToken.class.php": {
-        "Account %s introuvable! Suppression du token %s": "Account %s not found! Deleting token %s",
+        "%s: valide jusqu'à %s": "%s: valid until %s",
+        "Cliquez sur le bouton 'Lier le compte à volcovocar' et suivez la procédure.": "Click the \"Link account to Volcovocar\" button and follow the instructions.",
         "Erreur API Volvo (HTTP %s) %s": "Volvo API error (HTTP %s) %s",
         "Erreur cURL : ": "cURL error: ",
         "Le token de renouvellement %s a expiré. Veuillez renouveler l'autorisation volvocars": "The renewal token %s has expired. Please renew the volvocars authorization",
+        "Le token de renouvellement a expiré": "The renewal token has expired",
         "Renouvellement du token %s": "%s token renewal"
     },
     "plugins\/volvocars\/core\/class\/volvocars.class.php": {
@@ -409,6 +413,7 @@
         "Vitre": "Glass"
     },
     "plugins\/volvocars\/desktop\/js\/editAccount.js": {
+        "Aucun statut retourné": "No status returned",
         "Il y a des modification non sauvegardées, veuillez d'abord sauvegarder.": "There are unsaved changes; please save first.",
         "Se souvenir de moi": "Remember Me",
         "Sélectionnez la case": "Check the box",
@@ -455,8 +460,8 @@
         "401 - Accès non autorisé": "401 - Unauthorized access",
         "Actualiser": "Refresh",
         "Actualiser le statut": "Refresh status",
-        "Autoriser l'accès aux données": "Grant access to data",
         "Compte VolvoId": "VolvoId account",
+        "Lier le compte à volvocars": "Link your account to volvocars",
         "Nom": "Name",
         "Statut": "Status"
     },
