@@ -36,6 +36,10 @@ if (!isConnect('admin')) {
                     <sup style="position:relative; left:-7px;">
                         <i id="AccountTip" class="fas fa-question-circle tooltips"  title=""></i>
                     </sup>
+                        <span class="label" id='authStatus'></span>
+                        <a class="btn btn-default btn-xs" id="bt_refreshAuthenticationInfo" title="{{Actualiser le statut}}">
+                            <i class="fas fa-sync-alt"></i> {{Actualiser}}
+                        </a>
                 </div>
             </div>
             <div class="form-group">

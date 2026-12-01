@@ -33,6 +33,12 @@ if (typeof editAccount === "undefined") {
         }
       })
 
+       if (_target = event.target.closest('#bt_refreshStatus')) {
+          editAccount.getStatus(accountId)
+          return
+        }
+      })
+
       editAccount.modal.addEventListener('change', function(event) {
         editAccount.unsavedChanges = true
       })
