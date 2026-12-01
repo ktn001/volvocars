@@ -18,7 +18,7 @@
     "plugins\/volvocars\/core\/class\/volvoAccount.class.php": {
         "Account": "Conto",
         "Appels API depuis: %s": "Chiamate API da: %s",
-        "Cliquez sur le bouton 'Lier le compte à volcovocar' et suivez la procédure.": "Clicca sul pulsante \"Collega l'account a volcovocar\" e segui la procedura.",
+        "Cliquez sur le bouton <b>'Lier le compte à votre VolvoId'<\/b> et suivez la procédure.": "Fare clic sul pulsante <b>\"Collega l'account al tuo VolvoId\"<\/b> e seguire la procedura.",
         "Création du véhicule '%s'": "Creazione del veicolo \"%s",
         "Début de l'actualisation du véhicule '%s'": "Inizio aggiornamento veicolo '%s",
         "Début de la synchonisation de l'account %s": "Inizio sincronizzazione account %s",
@@ -418,8 +418,9 @@
         "Se souvenir de moi": "Ricordami",
         "Sélectionnez la case": "Selezionare la casella",
         "URL d'authentification non définie": "URL di autenticazione non definito",
+        "Veuillez donner un nom à l'account et le sauvegarder": "Assegnare un nome all'account e salvarlo",
         "Veuillez utiliser vos identifiants VolvoId dans la fenêtre qui va s\\'ouvrir pour approuver le lien entre Volvocars et votre Jeedom.": "Utilizza le tue credenziali VolvoId nella finestra che si aprirà per autorizzare il collegamento tra Volvocars e il tuo Jeedom.",
-        "Vous pourrez ensuite cliquer sur le bouton Rafraichir ci-dessous.": "Potrete quindi cliccare sul pulsante \"Aggiorna\" qui sotto.",
+        "Vous pourrez ensuite le lier à votre VolovoID": "Potrai poi collegarlo al tuo VolovoID",
         "pour que le lien avec Jeedom soit permanent.": "affinché il collegamento con Jeedom sia permanente.",
         "Êtes-vous sur de vouloir continuer? vous ne devriez faire cela que si le statut est NOK": "Sei sicuro di voler continuare? Dovresti farlo solo se lo stato è NOK"
     },
@@ -446,6 +447,7 @@
         "Plan3d": "Plan3d",
         "Plugin": "Plugin",
         "RawData": "Dati grezzi",
+        "Sauvegarder": "Sauvegarder",
         "Scénario": "Scena",
         "Supprimer": "Supprimer",
         "Supprimer la commande": "Comando di cancellazione",
@@ -458,10 +460,8 @@
     },
     "plugins\/volvocars\/desktop\/modal\/editAccount.php": {
         "401 - Accès non autorisé": "401 - Accesso non autorizzato",
-        "Actualiser": "Aggiorna",
-        "Actualiser le statut": "Aggiorna lo stato",
         "Compte VolvoId": "Conto VolvoId",
-        "Lier le compte à volvocars": "Collega l'account a volvocars",
+        "Lier le compte à votre VolvoId": "Collega l'account al tuo VolvoId",
         "Nom": "Nome",
         "Statut": "Stato"
     },
