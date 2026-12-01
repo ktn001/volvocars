@@ -36,15 +36,12 @@ if (!isConnect('admin')) {
                     <sup style="position:relative; left:-7px;">
                         <i id="AccountTip" class="fas fa-question-circle tooltips"  title=""></i>
                     </sup>
-                    <a class="btn btn-default btn-xs" id="bt_refreshStatus" title="{{Actualiser le statut}}">
-                        <i class="fas fa-sync-alt"></i> {{Actualiser}}
-                    </a>
                 </div>
             </div>
             <div class="form-group">
                 <label class="col-sm-3 control-label"></label>
                 <div class="col-sm-9">
-                    <a class="btn btn-primary btn-xs" id="bt_resetOAuthLink"><i class="fas fa-link"></i> {{Lier le compte à volvocars}}</a>
+                    <a class="btn btn-primary btn-xs" id="bt_resetOAuthLink"><i class="fas fa-link"></i> {{Lier le compte à votre VolvoId}}</a>
                 </div>
             </div>
         </fieldset>

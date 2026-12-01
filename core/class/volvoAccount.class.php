@@ -129,10 +129,7 @@ class volvoAccount {
                 )
             );
         }
-        $token = $this->getToken();
-        if ($token) {
-            $token->remove();
-        }
+        volvoToken::remove($this->getId());
         $key = 'account::' . $this->id;
         return config::remove($key,'volvocars');
     }
@@ -219,7 +216,7 @@ class volvoAccount {
             return [
                 "state"  => false,
                 "advice" => __("Le compte n'est pas lié à volvocars",__FILE__),
-                "tip" => __("Cliquez sur le bouton 'Lier le compte à volcovocar' et suivez la procédure.",__FILE__),
+                "tip" => __("Cliquez sur le bouton <b>'Lier le compte à votre VolvoId'</b> et suivez la procédure.",__FILE__),
             ];
         }
         return $token->getStatus();

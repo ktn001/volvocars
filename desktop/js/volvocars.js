@@ -127,6 +127,7 @@ if (typeof volvocarsFrontEnd === "undefined") {
        * Event Paste
        */
       document.getElementById("drop-area").addEventListener("paste", volvocarsFrontEnd.pasteImage)
+
     },
 
     /*
@@ -162,6 +163,13 @@ if (typeof volvocarsFrontEnd === "undefined") {
               click: function(event) {editAccount.delete()},
             },
           },
+          save: {
+            label: '<i class="fas fa-save"></i> {{Sauvegarder}}',
+            className: "btn btn-success",
+            callback: {
+              click: function(event) {editAccount.save()},
+            },
+          },
           confirm: {
             className: "btn btn-success",
             callback: {
@@ -170,36 +178,6 @@ if (typeof volvocarsFrontEnd === "undefined") {
           },
         },
       })
-    },
-
-    /*
-     * Mise a jour du nom d'un account dans sa card ou ajout de la card
-     */
-    updateOrAddAccountCard: function(id , name) {
-      let card = document.getElementById("div_pageContainer").querySelector('.accountDisplayCard[data-account_id="' + id + '"]')
-      if (card) {
-        card.querySelector('.name').textContent = name
-      } else {
-        let cardContent = "<img src='/plugins/volvocars/desktop/img/account.png'/>"
-        cardContent += "<br>"
-        cardContent += "<span class='name'>" + name + "</span>"
-        let newCard = document.createElement("div")
-        newCard.innerHTML = cardContent
-        newCard.addClass("accountDisplayCard", "cursor")
-        newCard.setAttribute("data-account_id", id)
-        newCard.setAttribute("data-account_name", name)
-        document.getElementById('accountCardsContainer').appendChild(newCard)
-      }
-    },
-
-    /*
-     * Retrait de la card d'un account
-     */
-    removeAccountCard: function(id) {
-      let card = document.getElementById("div_pageContainer").querySelector('.accountDisplayCard[data-account_id="' + id + '"]')
-      if (card) {
-        card.remove();
-      }
     },
 
     /*

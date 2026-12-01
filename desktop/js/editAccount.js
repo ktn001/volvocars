@@ -1,4 +1,4 @@
-* This file is part of Jeedom.
+/* This file is part of Jeedom.
  *
  * Jeedom is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -31,11 +31,6 @@ if (typeof editAccount === "undefined") {
           editAccount.resetOAuthLink(accountId)
           return
         }
-
-        if (_target = event.target.closest('#bt_refreshStatus')) {
-          editAccount.getStatus(accountId)
-          return
-        }
       })
 
       editAccount.modal.addEventListener('change', function(event) {
@@ -49,8 +44,11 @@ if (typeof editAccount === "undefined") {
         }
       })
 
-      editAccount.load(accountId)
-      editAccount.getStatus(accountId)
+      if (accountId) {
+        editAccount.load(accountId)
+      } else {
+        editAccount.getStatus()
+      }
     },
 
     load(accountId) {
@@ -72,6 +70,7 @@ if (typeof editAccount === "undefined") {
             let account = json_decode(data.result)
             editAccount.modal.setJeeValues(account,'.accountAttr')
             editAccount.unsavedChanges = false
+            editAccount.getStatus()
           }
         })
       }
@@ -84,8 +83,6 @@ if (typeof editAccount === "undefined") {
       }
       let texte = '{{Veuillez utiliser vos identifiants VolvoId dans la fenêtre qui va s\'ouvrir pour approuver le lien entre Volvocars et votre Jeedom.}}'
       texte += '<br>{{Sélectionnez la case}}<b> "{{Se souvenir de moi}}"</b> {{pour que le lien avec Jeedom soit permanent.}}'
-      texte += '<br/><br/>'
-      texte += '{{Vous pourrez ensuite cliquer sur le bouton Rafraichir ci-dessous.}}'
       texte += '<br/><br/>'
       texte += '{{Êtes-vous sur de vouloir continuer? vous ne devriez faire cela que si le statut est NOK}}'
       let color
@@ -128,61 +125,69 @@ if (typeof editAccount === "undefined") {
       }
     },
 
-    getStatus: function(accountId) {
-      domUtils.ajax({
-        url : volvocarsFrontEnd.ajaxUrl,
-        data : {
-          action: "getAccountStatus",
-          accountId: accountId,
-        },
-        error: function(error) {
-          jeedomUtils.showAlert({ message: error.result, level: 'danger'})
-        },
-        success: function(data) {
-          if (data.state != 'ok') {
-            jeedomUtils.showAlert({ message: data.result, level: 'danger'})
-            return
-          }
-          if (!isset(data.result)) {
-            jeedomUtils.showAlert({ message: '{{Aucun statut retourné}}' , level: 'danger'})
-            return
-          }
-          let result = json_decode(data.result)
-
-          let statusEl = editAccount.modal.querySelector('#AccountStatus')
-          if (result.state) {
-            statusEl.textContent = 'OK'
-            statusEl.removeClass('label-danger')
-            statusEl.addClass('label-success')
-          } else {
-            statusEl.textContent = 'KO'
-            statusEl.addClass('label-danger')
-            statusEl.removeClass('label-success')
-          }
-
-          let adviceEl = editAccount.modal.querySelector('#AccountAdvice')
-          if (result.advice) {
-            adviceEl.textContent = result.advice
-            adviceEl.seen()
-          } else {
-            adviceEl.unseen()
-          }
-
-          let tipEl = editAccount.modal.querySelector('#AccountTip')
-          if (result.tip) {
-            tipEl.setAttribute("title",result.tip)
-            jeedomUtils.initTooltips()
-            tipEl.seen()
-          } else {
-            tipEl.unseen()
-          }
-
+    getStatus: function() {
+      let accountId = editAccount.modal.querySelector('.accountAttr[data-l1key=id]').jeeValue()
+      if (!accountId) {
+        let status = {
+          state: false,
+          advice: "{{Veuillez donner un nom à l'account et le sauvegarder}}",
+          tip: "{{Vous pourrez ensuite le lier à votre VolovoID}}"
         }
-      })
+          editAccount.printStatus(status)
+      } else {
+        domUtils.ajax({
+          url : volvocarsFrontEnd.ajaxUrl,
+          data : {
+            action: "getAccountStatus",
+            accountId: accountId,
+          },
+          error: function(error) {
+            jeedomUtils.showAlert({ message: error.result, level: 'danger'})
+          },
+          success: function(data) {
+            if (data.state != 'ok') {
+              jeedomUtils.showAlert({ message: data.result, level: 'danger'})
+              return
+            }
+            if (!isset(data.result)) {
+              jeedomUtils.showAlert({ message: '{{Aucun statut retourné}}' , level: 'danger'})
+              return
+            }
+            let result = json_decode(data.result)
+            editAccount.printStatus(result)
+          }
+        })
+      }
     },
 
-    cancel: function() {
-      editAccount.close()
+    printStatus: function(status) {
+      let statusEl = editAccount.modal.querySelector('#AccountStatus')
+      if (status.state) {
+        statusEl.textContent = 'OK'
+        statusEl.removeClass('label-danger')
+        statusEl.addClass('label-success')
+      } else {
+        statusEl.textContent = 'NOK'
+        statusEl.addClass('label-danger')
+        statusEl.removeClass('label-success')
+      }
+
+      let adviceEl = editAccount.modal.querySelector('#AccountAdvice')
+      if (status.advice) {
+        adviceEl.textContent = status.advice
+        adviceEl.seen()
+      } else {
+        adviceEl.unseen()
+      }
+
+      let tipEl = editAccount.modal.querySelector('#AccountTip')
+      if (status.tip) {
+        tipEl.setAttribute("title",status.tip)
+        jeedomUtils.initTooltips()
+        tipEl.seen()
+      } else {
+        tipEl.unseen()
+      }
     },
 
     delete: async function() {
@@ -210,12 +215,11 @@ if (typeof editAccount === "undefined") {
       })
       let isRemoved = await remove
       if (isRemoved) {
-        volvocarsFrontEnd.removeAccountCard(accountId)
         editAccount.close()
       }
     },
 
-    save: function() {
+    _save: function() {
       return new Promise((resolve) => {
         let account = editAccount.modal.getJeeValues('.accountAttr');
         account = JSON.stringify(account[0])
@@ -236,7 +240,6 @@ if (typeof editAccount === "undefined") {
               return
             }
             editAccount.modal.setJeeValues(data.result,'.accountAttr')
-            volvocarsFrontEnd.updateOrAddAccountCard(data.result.id, data.result.name)
             editAccount.unsavedChanges = false
             resolve(true)
           }
@@ -244,8 +247,17 @@ if (typeof editAccount === "undefined") {
       })
     },
 
+    cancel: function() {
+      editAccount.close()
+    },
+
+    save: async function() {
+      let isSaved = await editAccount._save()
+      editAccount.getStatus()
+    },
+
     saveAndClose: async function() {
-      let isSaved = await editAccount.save()
+      let isSaved = await editAccount._save()
       if (isSaved) {
         editAccount.close()
       }
@@ -255,15 +267,9 @@ if (typeof editAccount === "undefined") {
       jeeDialog.get(editAccount.modal).close()
     },
 
-    beforeClose: function() {
-      return false
-    },
-
     onClose: function() {
       jeeDialog.get(editAccount.modal).destroy()
-    },
-
-    onShown: function() {
+      window.loadPage(window.location.href)
     },
   }
 }
