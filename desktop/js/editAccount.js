@@ -28,12 +28,11 @@ if (typeof editAccount === "undefined") {
         let _target = null
 
         if (_target = event.target.closest('#bt_resetOAuthLink')) {
-          editAccount.resetOAuthLink(accountId)
+          editAccount.resetOAuthLink()
           return
         }
-      })
 
-       if (_target = event.target.closest('#bt_refreshStatus')) {
+        if (_target = event.target.closest('#bt_refreshStatus')) {
           editAccount.getStatus(accountId)
           return
         }
@@ -82,14 +81,17 @@ if (typeof editAccount === "undefined") {
       }
     },
 
-    resetOAuthLink : function(accountId) {
+    resetOAuthLink : function() {
+      let accountId = editAccount.modal.querySelector('.accountAttr[data-l1key=id]').jeeValue()
       if (editAccount.unsavedChanges) {
         alert("{{Il y a des modification non sauvegardées, veuillez d'abord sauvegarder.}}")
         return
       }
       let texte = '{{Veuillez utiliser vos identifiants VolvoId dans la fenêtre qui va s\'ouvrir pour approuver le lien entre Volvocars et votre Jeedom.}}'
       texte += '<br>{{Sélectionnez la case}}<b> "{{Se souvenir de moi}}"</b> {{pour que le lien avec Jeedom soit permanent.}}'
-      texte += '<br/><br/>'
+      texte += '<br/>'
+      texte += "{{N'oubliez pas de sélectionner <b>se souvenir de moi}}"
+      texte += '<br/>'
       texte += '{{Êtes-vous sur de vouloir continuer? vous ne devriez faire cela que si le statut est NOK}}'
       let color
       if (document.body.getAttribute('data-theme') == 'core2019_Dark') {
