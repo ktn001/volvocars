@@ -460,6 +460,8 @@
     },
     "plugins\/volvocars\/desktop\/modal\/editAccount.php": {
         "401 - Accès non autorisé": "401 - Acesso não autorizado",
+        "Actualiser": "Atualizar",
+        "Actualiser le statut": "Atualizar o estado",
         "Compte VolvoId": "Conta VolvoId",
         "Lier le compte à votre VolvoId": "Ligar a conta ao seu VolvoId",
         "Nom": "Nome",
