@@ -18,7 +18,7 @@
     "plugins\/volvocars\/core\/class\/volvoAccount.class.php": {
         "Account": "Account",
         "Appels API depuis: %s": "API-Aufrufe seit: %s",
-        "Cliquez sur le bouton 'Lier le compte à volcovocar' et suivez la procédure.": "Klicken Sie auf die Schaltfläche „Konto mit volcovocar verknüpfen“ und folgen Sie den Anweisungen.",
+        "Cliquez sur le bouton <b>'Lier le compte à votre VolvoId'<\/b> et suivez la procédure.": "Klicken Sie auf die Schaltfläche <b>„Konto mit Ihrer VolvoId verknüpfen“<\/b> und folgen Sie den Anweisungen.",
         "Création du véhicule '%s'": "Erstellen des Fahrzeugs '%s'",
         "Début de l'actualisation du véhicule '%s'": "Beginn der Aktualisierung des Fahrzeugs '%s'",
         "Début de la synchonisation de l'account %s": "Beginn der Synchonisierung des Accounts %s",
@@ -418,8 +418,9 @@
         "Se souvenir de moi": "Angemeldet bleiben",
         "Sélectionnez la case": "Aktivieren Sie das Kontrollkästchen",
         "URL d'authentification non définie": "Authentifizierungs-URL nicht definiert",
+        "Veuillez donner un nom à l'account et le sauvegarder": "Bitte geben Sie dem Konto einen Namen und speichern Sie es.",
         "Veuillez utiliser vos identifiants VolvoId dans la fenêtre qui va s\\'ouvrir pour approuver le lien entre Volvocars et votre Jeedom.": "Bitte geben Sie Ihre VolvoId-Zugangsdaten in das sich öffnende Fenster ein, um die Verknüpfung zwischen Volvocars und Ihrem Jeedom zu bestätigen.",
-        "Vous pourrez ensuite cliquer sur le bouton Rafraichir ci-dessous.": "Anschließend können Sie auf die Schaltfläche „Aktualisieren“ unten klicken.",
+        "Vous pourrez ensuite le lier à votre VolovoID": "Anschließend können Sie es mit Ihrer VolovoID verknüpfen",
         "pour que le lien avec Jeedom soit permanent.": "damit die Verbindung zu Jeedom dauerhaft besteht.",
         "Êtes-vous sur de vouloir continuer? vous ne devriez faire cela que si le statut est NOK": "Sind Sie sicher, dass Sie fortfahren möchten? Sie sollten dies nur tun, wenn der Status „NOK“ lautet."
     },
@@ -446,6 +447,7 @@
         "Plan3d": "Plan3d",
         "Plugin": "Plugin",
         "RawData": "RawData",
+        "Sauvegarder": "Zu schützen",
         "Scénario": "Szenario",
         "Supprimer": "Entfernen",
         "Supprimer la commande": "Befehl löschen",
@@ -458,10 +460,8 @@
     },
     "plugins\/volvocars\/desktop\/modal\/editAccount.php": {
         "401 - Accès non autorisé": "401 - Nicht autorisierter Zugriff",
-        "Actualiser": "Aktualisieren",
-        "Actualiser le statut": "Status aktualisieren",
         "Compte VolvoId": "VolvoId-Konto",
-        "Lier le compte à volvocars": "Konto mit volvocars verknüpfen",
+        "Lier le compte à votre VolvoId": "Konto mit Ihrem VolvoId verknüpfen",
         "Nom": "Name",
         "Statut": "Status"
     },
