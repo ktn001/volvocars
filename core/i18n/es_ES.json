@@ -415,6 +415,7 @@
     "plugins\/volvocars\/desktop\/js\/editAccount.js": {
         "Aucun statut retourné": "No se ha devuelto ningún estado",
         "Il y a des modification non sauvegardées, veuillez d'abord sauvegarder.": "Hay cambios sin guardar; por favor, guárdalos primero.",
+        "N'oubliez pas de sélectionner <b>se souvenir de moi": "No olvides seleccionar <b>«Recordarme»",
         "Se souvenir de moi": "Recordarme",
         "Sélectionnez la case": "Marca la casilla",
         "URL d'authentification non définie": "URL de autenticación no definida",
