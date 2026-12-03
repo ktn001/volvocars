@@ -32,7 +32,6 @@
         "Fin de l'actualisation du véhicule '%s'": "Fine dell'aggiornamento del veicolo '%s",
         "Fin de la synchonisation de l'account %s": "Fine della sincronizzazione dell'account %s",
         "Jeedom n'est pas lier à volvocars": "Jeedom non è collegato a Volvocars",
-        "L'adresse externe doit être configurée dans Jeedom.": "L'indirizzo esterno deve essere configurato in Jeedom.",
         "Le compte %s est utilisé pour le véhicule %s": "L'account %s è utilizzato per il veicolo %s",
         "Le compte n'est pas lié à volvocars": "L'account non è collegato a volvocars",
         "Le nom du compte ne peut pas être vide!": "Il nome dell'account non può essere vuoto!",
@@ -412,6 +411,10 @@
         "Verrouiller": "Blocco",
         "Vitre": "Il vetro"
     },
+    "plugins\/volvocars\/desktop\/js\/configuration.js": {
+        "URI de redirection copiée": "URI di reindirizzamento copiato",
+        "Vous devez d'abord sauvegarder la configuration": "È necessario prima salvare la configurazione"
+    },
     "plugins\/volvocars\/desktop\/js\/editAccount.js": {
         "Aucun statut retourné": "Nessuno stato restituito",
         "Il y a des modification non sauvegardées, veuillez d'abord sauvegarder.": "Ci sono modifiche non salvate, si prega di salvare prima.",
@@ -573,6 +576,7 @@
         "Ouvert": "Aperto",
         "Prend la valeur 1 (true) lorsque l'ouvrant est fermé": "Assume il valore 1 (vero) quando l'anta è chiusa",
         "Prend la valeur 1 (true) lorsque l'ouvrant est ouvert": "Assume il valore 1 (vero) quando l'anta è aperta",
+        "Url à indiquer comme adresse de redirection lors de la création de l'application sur developer.volvocars.com": "URL da specificare come indirizzo di reindirizzamento durante la creazione dell'applicazione su developer.volvocars.com",
         "Utiliser le widget du plugin": "Utilizzo del widget del plugin",
         "voir la documentation pour la création d'une application sur https:\/\/developer.volvocars.com": "consultare la documentazione per la creazione di un'applicazione su https:\/\/developer.volvocars.com",
         "voir la documentation pour la publication d'une application sur https:\/\/developer.volvocars.com": "consultare la documentazione relativa alla pubblicazione di un'applicazione su https:\/\/developer.volvocars.com"

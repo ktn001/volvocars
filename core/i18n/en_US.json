@@ -32,7 +32,6 @@
         "Fin de l'actualisation du véhicule '%s'": "End of vehicle update '%s",
         "Fin de la synchonisation de l'account %s": "End of account %s synchronization",
         "Jeedom n'est pas lier à volvocars": "Jeedom is not linked to Volvo Cars",
-        "L'adresse externe doit être configurée dans Jeedom.": "The external address must be configured in Jeedom.",
         "Le compte %s est utilisé pour le véhicule %s": "Account %s is used for vehicle %s",
         "Le compte n'est pas lié à volvocars": "This account is not linked to volvocars",
         "Le nom du compte ne peut pas être vide!": "Account name cannot be empty!",
@@ -412,6 +411,10 @@
         "Verrouiller": "Lock",
         "Vitre": "Glass"
     },
+    "plugins\/volvocars\/desktop\/js\/configuration.js": {
+        "URI de redirection copiée": "Copied redirect URI",
+        "Vous devez d'abord sauvegarder la configuration": "You must first save the configuration"
+    },
     "plugins\/volvocars\/desktop\/js\/editAccount.js": {
         "Aucun statut retourné": "No status returned",
         "Il y a des modification non sauvegardées, veuillez d'abord sauvegarder.": "There are unsaved changes; please save first.",
@@ -573,6 +576,7 @@
         "Ouvert": "Open",
         "Prend la valeur 1 (true) lorsque l'ouvrant est fermé": "Takes value 1 (true) when sash is closed",
         "Prend la valeur 1 (true) lorsque l'ouvrant est ouvert": "Sets value to 1 (true) when sash is open",
+        "Url à indiquer comme adresse de redirection lors de la création de l'application sur developer.volvocars.com": "URL to specify as the redirect address when creating the app on developer.volvocars.com",
         "Utiliser le widget du plugin": "Using the plugin widget",
         "voir la documentation pour la création d'une application sur https:\/\/developer.volvocars.com": "See the documentation on creating an app at https:\/\/developer.volvocars.com",
         "voir la documentation pour la publication d'une application sur https:\/\/developer.volvocars.com": "See the documentation on publishing an app at https:\/\/developer.volvocars.com"

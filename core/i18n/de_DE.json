@@ -32,7 +32,6 @@
         "Fin de l'actualisation du véhicule '%s'": "Ende der Aktualisierung des Fahrzeugs '%s'",
         "Fin de la synchonisation de l'account %s": "Ende der Synchonisierung des Accounts %s",
         "Jeedom n'est pas lier à volvocars": "Jeedom steht in keiner Verbindung zu Volvocars",
-        "L'adresse externe doit être configurée dans Jeedom.": "Die externe Adresse muss in Jeedom konfiguriert werden.",
         "Le compte %s est utilisé pour le véhicule %s": "Das Konto %s wird für das Fahrzeug %s verwendet",
         "Le compte n'est pas lié à volvocars": "Das Konto ist nicht mit Volvocars verknüpft",
         "Le nom du compte ne peut pas être vide!": "Der Name des Kontos darf nicht leer sein!",
@@ -412,6 +411,10 @@
         "Verrouiller": "Schloss",
         "Vitre": "Fenster"
     },
+    "plugins\/volvocars\/desktop\/js\/configuration.js": {
+        "URI de redirection copiée": "Umleitungs-URI kopiert",
+        "Vous devez d'abord sauvegarder la configuration": "Sie müssen zunächst die Konfiguration speichern"
+    },
     "plugins\/volvocars\/desktop\/js\/editAccount.js": {
         "Aucun statut retourné": "Es wurde kein Status zurückgegeben",
         "Il y a des modification non sauvegardées, veuillez d'abord sauvegarder.": "Es gibt nicht gespeicherte Änderungen. Bitte speichern Sie diese zunächst.",
@@ -573,6 +576,7 @@
         "Ouvert": "Offen",
         "Prend la valeur 1 (true) lorsque l'ouvrant est fermé": "Nimmt den Wert 1 (true) an, wenn der Flügel geschlossen ist",
         "Prend la valeur 1 (true) lorsque l'ouvrant est ouvert": "Nimmt den Wert 1 (true) an, wenn der Flügel geöffnet ist",
+        "Url à indiquer comme adresse de redirection lors de la création de l'application sur developer.volvocars.com": "URL, die bei der Erstellung der App auf developer.volvocars.com als Weiterleitungsadresse anzugeben ist",
         "Utiliser le widget du plugin": "Das Widget des Plugins verwenden",
         "voir la documentation pour la création d'une application sur https:\/\/developer.volvocars.com": "Siehe die Dokumentation zur Erstellung einer Anwendung unter https:\/\/developer.volvocars.com",
         "voir la documentation pour la publication d'une application sur https:\/\/developer.volvocars.com": "Siehe die Dokumentation zur Veröffentlichung einer App unter https:\/\/developer.volvocars.com"
