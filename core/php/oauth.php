@@ -17,7 +17,7 @@
 
 require_once __DIR__  . '/volvocars.inc.php';
 
-log::add('volvocars_oauth','debug',"Code reçus : " . print_r($_GET,true));
+log::add('volvocars','debug',"Code reçus : " . print_r($_GET,true));
 
 try {
     $state = init('state');
@@ -58,7 +58,7 @@ try {
     $clientId = config::byKey('clientId','volvocars');
     $clientSecret = config::byKey('clientSecret','volvocars');
 
-    log::add("volvocars_oauth","debug",__("Envoi de la requête pour obtenir le token",__FILE__));
+    log::add("volvocars","debug",__("Envoi de la requête pour obtenir le token",__FILE__));
     $tokenUrl = 'https://auth.volvocars.com/realms/volvocars/protocol/openid-connect/token';
     $basicAuth = base64_encode($clientId . ':' . $clientSecret);
     $headers = [
@@ -72,7 +72,7 @@ try {
         'redirect_uri'  => $account->getRedirectUri(),
         'code_verifier' => $codeVerifier,
     ];
-    log::add("volvocars_oauth","debug","DATA: " . print_r($postData,true));
+    log::add("volvocars","debug","DATA: " . print_r($postData,true));
 
     $ch = curl_init($tokenUrl);
     curl_setopt_array($ch, [
@@ -100,7 +100,7 @@ try {
     }
         
     $tokens = json_decode($response, true);
-    log::add('volvocars_oauth','debug',print_r($tokens,true));
+    log::add('volvocars','debug',print_r($tokens,true));
     
     if (!isset($tokens['access_token'])) {
         throw new Exception (__("access_token introuvable dans la réponse"));
@@ -120,6 +120,6 @@ try {
     <?php
 }
 catch (Exception $e) {
-    log::add('volvocars_oauth','error','OAuth: ' . $e->getMessage());
+    log::add('volvocars','error','OAuth: ' . $e->getMessage());
 
 }

@@ -18,6 +18,17 @@
 
 require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 
+function volvocars_goto_12() {
+    $filename = "/var/www/html/log/volvocars_oauth";
+    if (file_exists($filename)) {
+        unlink ($filename);
+    }
+    $filename = "/var/www/html/log/volvocars_daemon";
+    if (file_exists($filename)) {
+        unlink ($filename);
+    }
+}
+
 function volvocars_goto_11() {
     $venvDir = "/var/www/html/plugins/volvocars/resources/venv";
     if (is_dir($venvDir)) {
@@ -263,7 +274,7 @@ function volvocars_goto_1() {
 
 function volvocars_upgrade() {
 
-    $lastLevel = 11;
+    $lastLevel = 12;
 
     $pluginLevel = config::byKey('pluginLevel','volvocars',0);
     log::add("volvocars","info","pluginLevel: " . $pluginLevel . " => " . $lastLevel);
