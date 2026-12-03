@@ -49,6 +49,25 @@ if (!isConnect()) {
                         <a class="btn btn-default form-control bt_showPass roundedRight"><i class="fas fa-eye"></i></a>
                     </span>
                 </div>
+                <label class="col-sm-3 control-label">Redirect uri
+                    <sup><i class="fas fa-question-circle tooltips" title="{{Url à indiquer comme adresse de redirection lors de la création de l'application sur developer.volvocars.com}}"></i></sup>
+                </label>
+                <div class="input-group col-sm-9" style="padding-right:0px !important; padding-left:0px !important">
+                    <input class="configKey form-control col-sm-9" type="text" data-l1key="redirectUri"></input>
+                    <!--
+                    <div>
+                        <?php
+                            echo network::getNetworkAccess('external') . '/plugins/volvocars/core/php/oauth.php';
+                        ?>
+                    </div>
+                    -->
+                    <span class="input-group-btn">
+                        <a class="btn btn-default form-control bt_get-redirect-uri"><i class="fas fa-magic"></i></a>
+                    </span>
+                    <span class="input-group-btn">
+                        <a class="btn btn-default form-control bt_copy roundedRight"><i class="fas fa-copy"></i></a>
+                    </span>
+                </div>
             </div>
         </div>
 
@@ -84,3 +103,6 @@ if (!isConnect()) {
         </div>
     </fieldset>
 </form>
+<?php
+    include_file('desktop', 'configuration', 'js', 'volvocars');
+?>

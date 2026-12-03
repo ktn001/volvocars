@@ -91,6 +91,22 @@ class volvoAccount {
         return null;
     }
 
+    /*
+     * L'url de redirection par defaut pour l'authorisation OAuth
+     */
+    public static function getDefaultRedirectUri() {
+        $redirectUri = network::getNetworkAccess('external');
+        $redirectUri .= '/plugins/volvocars/core/php/oauth.php';
+        return $redirectUri;
+    }
+
+    /*
+     * L'url de redirection pour l'authorisation OAuth
+     */
+    public static function getRedirectUri() {
+        return config::byKey('redirectUri','volvocars') | self::getDefaultRedirectUri();
+    }
+
     /* *************************************************** */
     /* *************** Méthodes d'instance *************** */
     /* *************************************************** */
@@ -135,30 +151,12 @@ class volvoAccount {
     }
 
     /*
-     * L'url de rediction pour l'authorisation OAuth
-     */
-    public function getRedirectUri() {
-        $redirectUri = config::byKey('externalProtocol','core','https://');
-        $redirectAddr = config::byKey('externalAddr');
-        if ($redirectAddr == '') {
-            throw new Exception(__("L'adresse externe doit être configurée dans Jeedom.",__FILE__));
-        }
-        $redirectUri .= $redirectAddr; # . ':' . config::byKey('externalPort','core','443');
-        $redirectComplement = config::byKey('externalComplement');
-        if ($redirectComplement) {
-            $redirectUri .= '/' . $redirectComplement;
-        }
-        $redirectUri .= '/plugins/volvocars/core/php/oauth.php';
-        return $redirectUri;
-    }
-
-    /*
      * L'url pour la demande OAuth
      */
     public function getAuthorizationUrl() {
         log::add("volvocars","debug",sprintf(__("Récupération de l'URL d'autorisation pour le compte '%s'",__FILE__),$this->getName()));
 
-        $redirectUri = $this->getRedirectUri();
+        $redirectUri = self::getRedirectUri();
         log::add("volvocars","debug","redirect URL: " . $redirectUri);
 
         $scopes = endpoint::getScopes();

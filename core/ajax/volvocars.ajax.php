@@ -241,6 +241,10 @@ try {
         ajax::success($car->getImage());
     }
 
+    if ($action == 'getRedirectUri') {
+        ajax::success(volvoAccount::getDefaultRedirectUri());
+    }
+
     if ($action == 'resetOAuthLink') {
         $accountId = init('accountId');
 
