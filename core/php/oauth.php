@@ -20,6 +20,10 @@ require_once __DIR__  . '/volvocars.inc.php';
 log::add('volvocars','debug',"Code reçus : " . print_r($_GET,true));
 
 try {
+    if (empty($_GET) && empty($_POST)) {
+        echo '<H1 style="text-align:center;">' . __("TEST OK",__FILE__) . '</H1>';
+        exit;
+    } 
     $state = init('state');
     if (!$state) {
         throw new Exception(sprintf(__("requête sans '%s'.",__FILE__),'state'));
