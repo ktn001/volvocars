@@ -330,6 +330,7 @@
         "Erreur API Volvo (HTTP %s) %s": "Error de la API de Volvo (HTTP %s) %s",
         "Erreur cURL : ": "Error de cURL: ",
         "L'émetteur (%s) n'est pas l'émetteur attendu.": "El emisor (%s) no es el emisor esperado.",
+        "TEST OK": "PRUEBA CORRECTA",
         "account %s introuvable.": "No se ha encontrado la cuenta %s.",
         "requête sans '%s'.": "consulta sin «%s»."
     },
