@@ -104,7 +104,7 @@ class volvoAccount {
      * L'url de redirection pour l'authorisation OAuth
      */
     public static function getRedirectUri() {
-        return config::byKey('redirectUri','volvocars') | self::getDefaultRedirectUri();
+        return config::byKey('redirectUri','volvocars') ?: self::getDefaultRedirectUri();
     }
 
     /* *************************************************** */
